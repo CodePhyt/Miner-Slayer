@@ -1,0 +1,30 @@
+ACT AS A SENIOR CYBERSECURITY ARCHITECT & FULL-STACK DEVELOPER.
+**PROJECT:** "MinerSlayer" - An open-source, lightweight security agent for detecting hidden crypto-miners and malware.
+
+**MISSION:** Build a local-first application that monitors system processes and network traffic to identify stealthy anomalies that traditional antiviruses might miss.
+
+**CORE STACK:**
+1. **Backend:** Python 3.12 (using `psutil` for process monitoring and `scapy` for network sniffing).
+2. **Analysis:** Integration with VirusTotal API v3 (for hash checking).
+3. **Frontend:** Flutter Desktop (Dark Mode, Cyberpunk aesthetic).
+4. **State Management:** Riverpod.
+
+**DETAILED FEATURES TO IMPLEMENT:**
+1. **Stealth Process Watcher:**
+   - Scan all running processes using `psutil`.
+   - Flag processes with high CPU usage (>40%) that disappear when Task Manager is opened (stalling detection).
+   - Identify "Look-alike" processes (e.g., 'svchost32.exe' vs legit 'svchost.exe').
+2. **Network Anomaly Radar:**
+   - Use `scapy` to sniff outbound connections.
+   - Flag connections to known mining pool ports (e.g., 3333, 4444, 14444).
+   - Flag unusual outbound traffic to suspicious IP ranges (non-standard geographic locations).
+3. **VirusTotal Hash-Check:**
+   - For every flagged suspicious process, calculate its SHA-256 hash.
+   - Query VirusTotal API to see if other engines have flagged it as "Malicious" or "Miner".
+4. **Real-Time Dashboard (Flutter):**
+   - **Bento Grid Layout:** Show CPU Heatmap, Active Connections, and 'Threat Score'.
+   - **Alert System:** Desktop notifications when a high-risk activity is detected.
+
+**TECHNICAL REQUIREMENTS:**
+- Create a `requirements.txt` with: psutil, scapy, requests, python-dotenv.
+- Ensure the network sniffer runs in a separate thread
